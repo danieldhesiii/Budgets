@@ -58,3 +58,9 @@ For a future production version: add authenticated per-user storage, immutable m
 - `scripts/serve.mjs` — local static preview server.
 
 Serve the `dist` folder on any static host. The `.openai/hosting.json` file connects the optional private Sites preview. This folder is ready to move into a GitHub repository; remove that hosting identity if creating an unrelated deployment.
+
+## Vercel deployment
+
+Import `danieldhesiii/Budgets` and use `main` as the production branch. Leave **Root Directory** at the repository root (blank / `.`). The tracked `vercel.json` selects the **Other** framework preset, skips the build step, and serves the already tracked `dist/` folder.
+
+Do not set Root Directory to `dist`: the output directory is relative to the repository root. Navigation uses URL fragments, so no SPA rewrite is required. After changing deployment settings, redeploy the latest commit on `main`.
